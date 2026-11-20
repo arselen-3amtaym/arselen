@@ -1,0 +1,342 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    min-height: 100vh;
+    color: #111827;
+    background:
+        radial-gradient(circle at 50% 10%, rgba(56, 189, 248, 0.25), transparent 45%),
+        linear-gradient(180deg, #06142b 0%, #091e3e 45%, #050d1a 100%);
+    overflow-x: hidden;
+}
+
+.page-wrapper {
+    min-height: 100vh;
+    padding: 20px 35px 45px;
+    position: relative;
+}
+
+/* Effet projecteurs de stade en haut */
+.page-wrapper::before {
+    content: "";
+    position: fixed;
+    top: -80px;
+    left: 0;
+    right: 0;
+    height: 360px;
+    background:
+        radial-gradient(ellipse at 25% 10%, rgba(186, 230, 253, 0.24), transparent 60%),
+        radial-gradient(ellipse at 50% 5%, rgba(224, 242, 254, 0.30), transparent 65%),
+        radial-gradient(ellipse at 75% 10%, rgba(186, 230, 253, 0.24), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* =====================
+       MENU (NAVBAR)
+===================== */
+
+.navbar {
+    position: relative;
+    z-index: 10;
+    max-width: 1120px;
+    margin: 0 auto 35px;
+    padding: 12px 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(6, 20, 43, 0.82);
+    border: 1.5px solid rgba(56, 189, 248, 0.45);
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+}
+
+.navbar .logo {
+    font-size: 20px;
+    font-weight: 900;
+    font-style: italic;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.navbar .logo span {
+    color: #38bdf8;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 16px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #e2e8f0;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 7px 15px;
+    border-radius: 25px;
+    transition: 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: #0284c7;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+}
+
+/* =====================
+       CARTES TARIFAIRES
+===================== */
+
+.cards-container {
+    position: relative;
+    z-index: 5;
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    align-items: stretch;
+}
+
+.pass-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f4f6f9 100%);
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pass-card:hover {
+    transform: translateY(-7px);
+}
+
+/* Thème Rouge : POOR */
+.card-poor {
+    border: 3px solid #ef4444;
+    box-shadow: 0 0 24px rgba(239, 68, 68, 0.45), 0 18px 35px rgba(0, 0, 0, 0.65);
+}
+
+.card-poor .card-header {
+    background: linear-gradient(90deg, #dc2626 0%, #19090d 38%, #07090e 100%);
+    border-bottom: 3px solid #ef4444;
+}
+
+.card-poor .status-icon,
+.card-poor .tier-title {
+    color: #ef4444;
+}
+
+.card-poor .price-bar {
+    background: #ef4444;
+}
+
+/* Thème Bleu : NORMALE */
+.card-normale {
+    border: 3px solid #38bdf8;
+    box-shadow: 0 0 26px rgba(56, 189, 248, 0.5), 0 18px 35px rgba(0, 0, 0, 0.65);
+}
+
+.card-normale .card-header {
+    background: linear-gradient(90deg, #0284c7 0%, #091d36 38%, #070b12 100%);
+    border-bottom: 3px solid #38bdf8;
+}
+
+.card-normale .status-icon,
+.card-normale .tier-title {
+    color: #38bdf8;
+}
+
+.card-normale .price-bar {
+    background: #38bdf8;
+}
+
+/* Thème Or : BUSINESS */
+.card-business {
+    border: 3px solid #f59e0b;
+    box-shadow: 0 0 26px rgba(245, 158, 11, 0.5), 0 18px 35px rgba(0, 0, 0, 0.65);
+}
+
+.card-business .card-header {
+    background: linear-gradient(90deg, #d97706 0%, #241806 38%, #090806 100%);
+    border-bottom: 3px solid #f59e0b;
+}
+
+.card-business .status-icon,
+.card-business .tier-title {
+    color: #fbbf24;
+}
+
+.card-business .price-bar {
+    background: #f59e0b;
+}
+
+/* En-tête de chaque carte */
+.card-header {
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.status-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+}
+
+.tier-title {
+    font-size: 27px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.price-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.price-value {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+}
+
+.price-bar {
+    width: 46px;
+    height: 4px;
+    border-radius: 3px;
+    margin-top: 5px;
+}
+
+/* Corps de la carte */
+.card-body {
+    padding: 18px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.feature-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 0;
+    border-bottom: 1.5px solid #e2e8f0;
+}
+
+.feature-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.feat-icon {
+    width: 30px;
+    height: 30px;
+    color: #0f172a;
+    flex-shrink: 0;
+}
+
+.feature-text {
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.32;
+    letter-spacing: 0.2px;
+    color: #0f172a;
+    text-transform: uppercase;
+}
+
+.check-mark {
+    color: #16a34a;
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.cross-mark {
+    color: #dc2626;
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+/* Signature en bas à droite */
+.signature-box {
+    margin-top: auto;
+    padding-top: 22px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.signature-box svg {
+    width: 92px;
+    height: 54px;
+    opacity: 0.85;
+}
+
+/* =====================
+       RESPONSIVE
+===================== */
+
+@media (max-width: 992px) {
+    .cards-container {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+        border-radius: 24px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 520px) {
+    .page-wrapper {
+        padding: 15px;
+    }
+
+    .tier-title {
+        font-size: 22px;
+    }
+
+    .price-value {
+        font-size: 24px;
+    }
+
+    .feature-text {
+        font-size: 12.5px;
+    }
+}
