@@ -1,199 +1,340 @@
+
+/* =========================================
+   ARSELEN C.F. — TICKETS & PASSES
+   Design harmonisé avec la page HOME
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --navy: #040E1C;
+    --navy-light: #07172E;
+    --navy-card: #0A1B32;
+    --gold: #E8B955;
+    --gold-light: #F5D88A;
+    --gold-dark: #AA822B;
+    --silver: #9BA8B8;
+    --white: #F5F5F5;
+}
+
+/* RESET */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Montserrat', Arial, sans-serif;
     min-height: 100vh;
-    color: #111827;
+    color: var(--white);
     background:
-        radial-gradient(circle at 50% 10%, rgba(56, 189, 248, 0.25), transparent 45%),
-        linear-gradient(180deg, #06142b 0%, #091e3e 45%, #050d1a 100%);
+        radial-gradient(ellipse at 50% 0%,
+            rgba(232, 185, 85, 0.13),
+            transparent 48%),
+        linear-gradient(
+            180deg,
+            #040E1C 0%,
+            #07172E 50%,
+            #020812 100%
+        );
     overflow-x: hidden;
 }
 
+/* FOND LUMINEUX DU STADE */
+
 .page-wrapper {
     min-height: 100vh;
-    padding: 20px 35px 45px;
+    padding: 25px 35px 60px;
     position: relative;
+    isolation: isolate;
 }
 
-/* Effet projecteurs de stade en haut */
 .page-wrapper::before {
     content: "";
     position: fixed;
-    top: -80px;
-    left: 0;
-    right: 0;
-    height: 360px;
-    background:
-        radial-gradient(ellipse at 25% 10%, rgba(186, 230, 253, 0.24), transparent 60%),
-        radial-gradient(ellipse at 50% 5%, rgba(224, 242, 254, 0.30), transparent 65%),
-        radial-gradient(ellipse at 75% 10%, rgba(186, 230, 253, 0.24), transparent 60%);
+    inset: 0;
+    z-index: -1;
     pointer-events: none;
-    z-index: 0;
+    background:
+        radial-gradient(
+            ellipse at 15% 5%,
+            rgba(232, 185, 85, 0.12),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 85% 5%,
+            rgba(232, 185, 85, 0.10),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 50% 40%,
+            rgba(25, 54, 88, 0.25),
+            transparent 60%
+        );
 }
 
-/* =====================
-       MENU (NAVBAR)
-===================== */
+/* TEXTURE LÉGÈRE */
+
+.page-wrapper::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.13;
+    background-image: radial-gradient(
+        rgba(232, 185, 85, 0.35) 0.7px,
+        transparent 0.7px
+    );
+    background-size: 7px 7px;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
 
 .navbar {
     position: relative;
     z-index: 10;
     max-width: 1120px;
-    margin: 0 auto 35px;
-    padding: 12px 26px;
+    margin: 0 auto 65px;
+    padding: 14px 28px;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(6, 20, 43, 0.82);
-    border: 1.5px solid rgba(56, 189, 248, 0.45);
+
+    background: rgba(4, 14, 28, 0.88);
+    border: 1px solid rgba(232, 185, 85, 0.45);
     border-radius: 50px;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+
+    backdrop-filter: blur(14px);
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(232, 185, 85, 0.06);
 }
 
+/* LOGO */
+
 .navbar .logo {
-    font-size: 20px;
+    font-family: 'Cinzel', serif;
+    font-size: 21px;
     font-weight: 900;
     font-style: italic;
+    letter-spacing: 1.5px;
     color: #ffffff;
-    letter-spacing: 1px;
+    white-space: nowrap;
 }
 
 .navbar .logo span {
-    color: #38bdf8;
+    color: var(--gold);
 }
+
+/* LIENS */
 
 .nav-links {
     list-style: none;
     display: flex;
-    gap: 16px;
+    align-items: center;
+    gap: 9px;
 }
 
 .nav-links a {
+    position: relative;
     text-decoration: none;
-    color: #e2e8f0;
-    font-size: 13px;
+    color: #D5DCE5;
+
+    font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
-    padding: 7px 15px;
+
+    padding: 10px 15px;
     border-radius: 25px;
-    transition: 0.25s ease;
+
+    transition: all 0.3s ease;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
-    background: #0284c7;
-    color: #ffffff;
-    box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+    color: var(--gold-light);
+    background: rgba(232, 185, 85, 0.10);
+    box-shadow: inset 0 0 0 1px rgba(232, 185, 85, 0.45);
 }
 
-/* =====================
-       CARTES TARIFAIRES
-===================== */
+/* =========================================
+   CONTENEUR DES CARTES
+========================================= */
 
 .cards-container {
     position: relative;
-    z-index: 5;
+    z-index: 2;
+
     max-width: 1180px;
     margin: 0 auto;
+
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 28px;
+
     align-items: stretch;
 }
 
+/* =========================================
+   CARTES
+========================================= */
+
 .pass-card {
-    background: linear-gradient(180deg, #ffffff 0%, #f4f6f9 100%);
-    border-radius: 22px;
+    position: relative;
     overflow: hidden;
+
     display: flex;
     flex-direction: column;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    background:
+        linear-gradient(
+            155deg,
+            rgba(13, 34, 59, 0.98),
+            rgba(4, 14, 28, 0.99)
+        );
+
+    border: 1px solid rgba(232, 185, 85, 0.45);
+    border-radius: 18px;
+
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.55),
+        inset 0 0 25px rgba(232, 185, 85, 0.025);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.pass-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold-light),
+        var(--gold-dark),
+        transparent
+    );
 }
 
 .pass-card:hover {
-    transform: translateY(-7px);
+    transform: translateY(-10px);
+
+    border-color: var(--gold-light);
+
+    box-shadow:
+        0 25px 55px rgba(0, 0, 0, 0.7),
+        0 0 25px rgba(232, 185, 85, 0.16);
 }
 
-/* Thème Rouge : POOR */
+/* =========================================
+   COULEURS DES TROIS FORMULES
+========================================= */
+
+/* POOR */
+
 .card-poor {
-    border: 3px solid #ef4444;
-    box-shadow: 0 0 24px rgba(239, 68, 68, 0.45), 0 18px 35px rgba(0, 0, 0, 0.65);
+    border-color: rgba(155, 168, 184, 0.55);
 }
 
 .card-poor .card-header {
-    background: linear-gradient(90deg, #dc2626 0%, #19090d 38%, #07090e 100%);
-    border-bottom: 3px solid #ef4444;
+    border-bottom: 1px solid rgba(155, 168, 184, 0.4);
 }
 
 .card-poor .status-icon,
 .card-poor .tier-title {
-    color: #ef4444;
+    color: var(--silver);
 }
 
 .card-poor .price-bar {
-    background: #ef4444;
+    background: var(--silver);
 }
 
-/* Thème Bleu : NORMALE */
+/* NORMALE */
+
 .card-normale {
-    border: 3px solid #38bdf8;
-    box-shadow: 0 0 26px rgba(56, 189, 248, 0.5), 0 18px 35px rgba(0, 0, 0, 0.65);
+    border-color: rgba(232, 185, 85, 0.65);
 }
 
 .card-normale .card-header {
-    background: linear-gradient(90deg, #0284c7 0%, #091d36 38%, #070b12 100%);
-    border-bottom: 3px solid #38bdf8;
+    border-bottom: 1px solid rgba(232, 185, 85, 0.45);
 }
 
 .card-normale .status-icon,
 .card-normale .tier-title {
-    color: #38bdf8;
+    color: var(--gold);
 }
 
 .card-normale .price-bar {
-    background: #38bdf8;
+    background: var(--gold);
 }
 
-/* Thème Or : BUSINESS */
+/* BUSINESS */
+
 .card-business {
-    border: 3px solid #f59e0b;
-    box-shadow: 0 0 26px rgba(245, 158, 11, 0.5), 0 18px 35px rgba(0, 0, 0, 0.65);
+    border: 1.5px solid var(--gold-light);
+
+    box-shadow:
+        0 0 28px rgba(232, 185, 85, 0.13),
+        0 18px 45px rgba(0, 0, 0, 0.65);
 }
 
 .card-business .card-header {
-    background: linear-gradient(90deg, #d97706 0%, #241806 38%, #090806 100%);
-    border-bottom: 3px solid #f59e0b;
+    border-bottom: 1px solid rgba(245, 216, 138, 0.55);
 }
 
 .card-business .status-icon,
 .card-business .tier-title {
-    color: #fbbf24;
+    color: var(--gold-light);
 }
 
 .card-business .price-bar {
-    background: #f59e0b;
+    background: var(--gold-light);
 }
 
-/* En-tête de chaque carte */
+/* =========================================
+   EN-TÊTE DES CARTES
+========================================= */
+
 .card-header {
-    padding: 16px 20px;
+    min-height: 95px;
+    padding: 20px;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
+
+    background: linear-gradient(
+        120deg,
+        rgba(232, 185, 85, 0.10),
+        rgba(7, 23, 46, 0.95),
+        rgba(4, 14, 28, 0.98)
+    );
 }
 
 .header-left {
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 12px;
 }
 
 .status-icon {
@@ -203,10 +344,10 @@ body {
 }
 
 .tier-title {
-    font-size: 27px;
+    font-family: 'Cinzel', serif;
+    font-size: 23px;
     font-weight: 900;
-    font-style: italic;
-    letter-spacing: 0.5px;
+    letter-spacing: 1px;
     text-transform: uppercase;
 }
 
@@ -217,23 +358,38 @@ body {
 }
 
 .price-value {
-    color: #ffffff;
-    font-size: 30px;
+    font-family: 'Cinzel', serif;
+    font-size: 29px;
     font-weight: 900;
     font-style: italic;
     line-height: 1;
+
+    background: linear-gradient(
+        135deg,
+        #FFF3C4,
+        #E8B955,
+        #AA822B
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .price-bar {
-    width: 46px;
-    height: 4px;
-    border-radius: 3px;
-    margin-top: 5px;
+    width: 45px;
+    height: 3px;
+    border-radius: 5px;
+    margin-top: 7px;
 }
 
-/* Corps de la carte */
+/* =========================================
+   CORPS DES CARTES
+========================================= */
+
 .card-body {
-    padding: 18px 22px 24px;
+    padding: 18px 22px 25px;
+
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -243,53 +399,68 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 14px;
-    padding: 20px 0;
-    border-bottom: 1.5px solid #e2e8f0;
+    gap: 12px;
+
+    padding: 22px 0;
+
+    border-bottom: 1px solid rgba(155, 168, 184, 0.20);
 }
 
 .feature-left {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 14px;
 }
 
 .feat-icon {
-    width: 30px;
-    height: 30px;
-    color: #0f172a;
+    width: 28px;
+    height: 28px;
+
+    color: var(--gold);
     flex-shrink: 0;
 }
 
 .feature-text {
-    font-size: 14px;
+    color: #E7EAF0;
+
+    font-size: 12px;
     font-weight: 800;
-    line-height: 1.32;
-    letter-spacing: 0.2px;
-    color: #0f172a;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+
     text-transform: uppercase;
 }
 
+/* =========================================
+   ICÔNES DE VALIDATION
+========================================= */
+
 .check-mark {
-    color: #16a34a;
-    font-size: 28px;
+    color: var(--gold-light);
+    font-size: 27px;
     font-weight: 900;
     line-height: 1;
     flex-shrink: 0;
+
+    text-shadow: 0 0 12px rgba(232, 185, 85, 0.35);
 }
 
 .cross-mark {
-    color: #dc2626;
-    font-size: 26px;
+    color: #9BA8B8;
+    font-size: 25px;
     font-weight: 900;
     line-height: 1;
     flex-shrink: 0;
 }
 
-/* Signature en bas à droite */
+/* =========================================
+   SIGNATURE
+========================================= */
+
 .signature-box {
     margin-top: auto;
-    padding-top: 22px;
+    padding-top: 24px;
+
     display: flex;
     justify-content: flex-end;
 }
@@ -297,23 +468,65 @@ body {
 .signature-box svg {
     width: 92px;
     height: 54px;
-    opacity: 0.85;
+
+    opacity: 0.75;
+    filter: invert(1) sepia(1) saturate(2) hue-rotate(5deg);
+
+    transition: opacity 0.3s ease;
 }
 
-/* =====================
-       RESPONSIVE
-===================== */
+.pass-card:hover .signature-box svg {
+    opacity: 1;
+}
+
+/* =========================================
+   ANIMATION D'APPARITION
+========================================= */
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pass-card {
+    animation: cardAppear 0.8s ease both;
+}
+
+.pass-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.pass-card:nth-child(2) {
+    animation-delay: 0.25s;
+}
+
+.pass-card:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* =========================================
+   RESPONSIVE — TABLETTES
+========================================= */
 
 @media (max-width: 992px) {
     .cards-container {
         grid-template-columns: 1fr;
-        max-width: 460px;
+        max-width: 470px;
+        gap: 25px;
     }
 
     .navbar {
         flex-direction: column;
-        gap: 12px;
-        border-radius: 24px;
+        gap: 16px;
+        border-radius: 25px;
+        padding: 20px;
     }
 
     .nav-links {
@@ -321,22 +534,68 @@ body {
         justify-content: center;
         gap: 8px;
     }
+
+    .navbar {
+        margin-bottom: 45px;
+    }
 }
+
+/* =========================================
+   RESPONSIVE — TÉLÉPHONES
+========================================= */
 
 @media (max-width: 520px) {
     .page-wrapper {
-        padding: 15px;
+        padding: 15px 12px 35px;
+    }
+
+    .navbar .logo {
+        font-size: 19px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+        padding: 8px 10px;
     }
 
     .tier-title {
-        font-size: 22px;
+        font-size: 19px;
     }
 
     .price-value {
         font-size: 24px;
     }
 
+    .card-header {
+        padding: 17px 15px;
+    }
+
+    .card-body {
+        padding: 15px 17px 22px;
+    }
+
     .feature-text {
-        font-size: 12.5px;
+        font-size: 11px;
+    }
+
+    .feat-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .feature-row {
+        padding: 18px 0;
+    }
+}
+
+/* ACCESSIBILITÉ */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }

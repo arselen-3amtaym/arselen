@@ -1,519 +1,1030 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARSELEN C.F. — HISTORY</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Cinzel & Playfair Display (Serif), Montserrat & Inter (Sans-serif), Caveat (Handwritten Signature) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        navyDeep: '#040E1C',
-                        navyMid: '#07172E',
-                        goldPrimary: '#E8B955',
-                        goldRich: '#D4AF37',
-                        goldDark: '#AA822B',
-                        slateMuted: '#9BA8B8',
-                    },
-                    fontFamily: {
-                        cinzel: ['Cinzel', 'serif'],
-                        playfair: ['Playfair Display', 'serif'],
-                        montserrat: ['Montserrat', 'sans-serif'],
-                        inter: ['Inter', 'sans-serif'],
-                        signature: ['Caveat', 'cursive'],
-                    }
-                }
-            }
-        }
-    </script>
+<title>History - ARSELEN C.F.</title>
 
-    <style>
-        /* Base Atmospheric Background & Custom Scrollbar */
-        body {
-            background-color: #040E1C;
-            color: #FFFFFF;
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
 
-        /* Stadium Floodlights & Radial Atmosphere */
-        .stadium-atmosphere {
-            background: 
-                radial-gradient(circle at 0% 0%, rgba(160, 210, 255, 0.28) 0%, rgba(30, 80, 140, 0.12) 18%, transparent 45%),
-                radial-gradient(circle at 100% 0%, rgba(160, 210, 255, 0.28) 0%, rgba(30, 80, 140, 0.12) 18%, transparent 45%),
-                radial-gradient(circle at 0% 62%, rgba(56, 130, 220, 0.18) 0%, transparent 28%),
-                radial-gradient(circle at 50% 45%, #091D38 0%, #051122 55%, #020811 100%);
-        }
+<style>
+:root {
+    --navy: #040E1C;
+    --navy-light: #07172E;
+    --navy-card: #0A1B32;
+    --gold: #E8B955;
+    --gold-light: #F5D88A;
+    --gold-dark: #AA822B;
+    --white: #F5F5F5;
+    --silver: #9BA8B8;
+}
 
-        /* Subtle Diagonal Light Beams from Top Floodlights */
-        .floodlight-beams {
-            background-image: 
-                linear-gradient(135deg, rgba(200, 230, 255, 0.08) 0%, transparent 32%),
-                linear-gradient(225deg, rgba(200, 230, 255, 0.08) 0%, transparent 32%);
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        /* Photo Card Gold & Silver Metallic Gradient Border */
-        .metallic-frame {
-            position: relative;
-            border-radius: 10px;
-            padding: 1.5px;
-            background: linear-gradient(
-                135deg,
-                #F5D076 0%,
-                #C99A3B 22%,
-                #8B9BB0 50%,
-                #E2E8F0 72%,
-                #D4AF37 100%
-            );
-            box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.75), 0 0 18px rgba(232, 185, 85, 0.12);
-            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
-        }
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    color: var(--white);
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 15% 10%, rgba(232,185,85,.12), transparent 40%),
+        radial-gradient(ellipse at 85% 15%, rgba(232,185,85,.08), transparent 40%),
+        linear-gradient(180deg, #040E1C, #07172E 55%, #020812);
+    overflow-x: hidden;
+}
 
-        .metallic-frame:hover {
-            transform: translateY(-4px) scale(1.015);
-            box-shadow: 0 20px 38px -6px rgba(0, 0, 0, 0.85), 0 0 26px rgba(232, 185, 85, 0.32);
-        }
+.page {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    padding: 22px 3% 50px;
+}
 
-        .metallic-frame-inner {
-            position: relative;
-            border-radius: 8.5px;
-            overflow: hidden;
-            background-color: #071324;
-            width: 100%;
-            height: 100%;
-        }
+/* DECORATION LUMINEUSE */
 
-        /* Vintage & Editorial Photographic Treatments */
-        .photo-vintage-bw {
-            filter: grayscale(100%) contrast(1.18) brightness(0.96);
-        }
+.page::before {
+    content: "";
+    position: absolute;
+    width: 35px;
+    height: 120%;
+    top: -10%;
+    left: 54%;
+    background: linear-gradient(
+        transparent,
+        rgba(232,185,85,.7),
+        transparent
+    );
+    transform: rotate(27deg);
+    opacity: .13;
+    pointer-events: none;
+}
 
-        .photo-retro-color {
-            filter: saturate(1.15) contrast(1.12) sepia(0.14);
-        }
+.page::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .10;
+    background-image: radial-gradient(
+        rgba(232,185,85,.5) .7px,
+        transparent .7px
+    );
+    background-size: 8px 8px;
+}
 
-        .photo-historic-squad {
-            filter: contrast(1.14) saturate(1.05) sepia(0.1);
-        }
+/* WATERMARK */
 
-        .photo-ucl-night {
-            filter: contrast(1.16) saturate(1.22) brightness(0.95);
-        }
+.watermark {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .035;
+}
 
-        .photo-handshake-ceremony {
-            filter: sepia(0.2) contrast(1.12) saturate(1.08);
-        }
+.watermark svg {
+    width: 500px;
+    height: 500px;
+}
 
-        .photo-legends-montage {
-            filter: contrast(1.18) saturate(1.15);
-        }
+/* NAVIGATION */
 
-        /* Gold Metallic Text Gradient */
-        .text-gold-gradient {
-            background: linear-gradient(180deg, #F8DC88 0%, #E8B955 50%, #C4902E 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+.navbar {
+    position: relative;
+    z-index: 10;
+    max-width: 1150px;
+    margin: 0 auto 40px;
+    padding: 14px 28px;
 
-        /* Milestone Row Subtle Hover Animation */
-        .milestone-item {
-            transition: transform 0.35s ease, background-color 0.35s ease;
-        }
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
 
-        .milestone-item:hover {
-            transform: translateX(6px);
-        }
+    background: rgba(4,14,28,.90);
+    border: 1px solid rgba(232,185,85,.45);
+    border-radius: 50px;
+    backdrop-filter: blur(14px);
 
-        .milestone-item:hover .milestone-icon {
-            filter: drop-shadow(0 0 12px rgba(232, 185, 85, 0.65));
-            transform: scale(1.06);
-        }
+    box-shadow:
+        0 10px 35px rgba(0,0,0,.45),
+        0 0 20px rgba(232,185,85,.06);
+}
 
-        .milestone-icon {
-            transition: transform 0.35s ease, filter 0.35s ease;
-        }
+.logo {
+    font-family: 'Cinzel', serif;
+    font-size: 21px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 1.5px;
+    color: white;
+    white-space: nowrap;
+}
 
-        /* Custom subtle scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #040E1C;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1B3354;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #E8B955;
-        }
-    </style>
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #D5DCE5;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 10px 14px;
+    border-radius: 25px;
+    transition: .3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold-light);
+    background: rgba(232,185,85,.10);
+    box-shadow: inset 0 0 0 1px rgba(232,185,85,.45);
+}
+
+/* PAGE HEADER */
+
+.page-header {
+    position: relative;
+    z-index: 2;
+    max-width: 1150px;
+    margin: 0 auto 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    animation: appear .8s ease both;
+}
+
+.crest {
+    width: 90px;
+    height: 105px;
+    filter: drop-shadow(0 0 15px rgba(232,185,85,.25));
+}
+
+.header-title {
+    text-align: center;
+}
+
+.header-title h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.header-title h1 span {
+    color: var(--gold);
+}
+
+.header-title p {
+    color: var(--gold-light);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 7px;
+    margin-top: 8px;
+}
+
+/* MAIN LAYOUT */
+
+.history-layout {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 25px;
+    position: relative;
+    z-index: 2;
+    animation: appear 1s ease both;
+}
+
+/* PHOTO COLUMNS */
+
+.photo-column {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+}
+
+.photo-card {
+    position: relative;
+    height: 225px;
+    overflow: hidden;
+    padding: 2px;
+    border-radius: 13px;
+
+    background: linear-gradient(
+        135deg,
+        #F5D076,
+        #AA822B,
+        #9BA8B8,
+        #F5D88A
+    );
+
+    box-shadow: 0 12px 30px rgba(0,0,0,.5);
+    transition: .4s ease;
+}
+
+.photo-card:hover {
+    transform: translateY(-6px) scale(1.015);
+    box-shadow: 0 15px 35px rgba(232,185,85,.18);
+}
+
+.photo-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 11px;
+    background: var(--navy-card);
+}
+
+.photo-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.photo-card:hover img {
+    transform: scale(1.07);
+}
+
+.photo-vintage {
+    filter: grayscale(100%) contrast(1.15);
+}
+
+.photo-retro {
+    filter: saturate(1.15) sepia(.15);
+}
+
+.photo-modern {
+    filter: contrast(1.12) saturate(1.1);
+}
+
+.photo-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent 35%,
+        rgba(4,14,28,.95)
+    );
+}
+
+.photo-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+}
+
+.photo-caption span:first-child {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--gold-light);
+    letter-spacing: .7px;
+}
+
+.edit-label {
+    font-size: 9px;
+    color: white;
+    background: rgba(4,14,28,.85);
+    border: 1px solid rgba(232,185,85,.5);
+    padding: 5px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+/* CENTER COLUMN */
+
+.center-column {
+    padding: 15px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.club-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.small-crest {
+    width: 75px;
+    min-width: 75px;
+    height: 90px;
+}
+
+.club-name h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(20px, 2vw, 28px);
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.club-name p {
+    text-align: center;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    margin-top: 8px;
+}
+
+/* MILESTONES */
+
+.milestones {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin: auto 0;
+}
+
+.milestone {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    padding: 12px 8px;
+    border-radius: 12px;
+    transition: .35s ease;
+}
+
+.milestone:hover {
+    background: rgba(232,185,85,.06);
+    transform: translateX(5px);
+}
+
+.milestone-icon {
+    width: 55px;
+    min-width: 55px;
+    height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 43px;
+    filter: drop-shadow(0 0 8px rgba(232,185,85,.2));
+    transition: .3s;
+}
+
+.milestone:hover .milestone-icon {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 15px rgba(232,185,85,.5));
+}
+
+.milestone h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    line-height: 1.2;
+    color: white;
+}
+
+.milestone h3 span {
+    display: block;
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.milestone-line {
+    width: 40px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 10px;
+    margin: 12px 0;
+}
+
+.milestone p {
+    font-size: 12px;
+    color: var(--silver);
+    line-height: 1.7;
+}
+
+/* HISTORY FOOTER */
+
+.history-footer {
+    position: relative;
+    z-index: 2;
+    max-width: 1150px;
+    margin: 40px auto 0;
+    padding: 20px;
+    border: 1px solid rgba(232,185,85,.3);
+    border-radius: 15px;
+    background: rgba(7,23,46,.8);
+    text-align: center;
+}
+
+.history-footer h3 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.history-footer p {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--silver);
+}
+
+/* EDIT MODE */
+
+.edit-toolbar {
+    position: relative;
+    z-index: 15;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.edit-button {
+    border: 1px solid rgba(232,185,85,.5);
+    background: rgba(4,14,28,.9);
+    color: var(--gold-light);
+    padding: 11px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.edit-button:hover {
+    background: rgba(232,185,85,.15);
+    border-color: var(--gold);
+}
+
+.edit-button.reset {
+    color: #ffaaaa;
+    border-color: rgba(255,100,100,.4);
+}
+
+.edit-mode .photo-card {
+    cursor: pointer;
+    outline: 2px dashed var(--gold);
+    outline-offset: 3px;
+}
+
+.edit-mode .edit-label {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+
+@media(max-width: 1050px) {
+    .history-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .center-column {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        padding: 20px;
+        background: rgba(7,23,46,.45);
+        border: 1px solid rgba(232,185,85,.2);
+        border-radius: 18px;
+    }
+
+    .milestones {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .milestone {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .milestone h3 {
+        font-size: 19px;
+    }
+
+    .milestone h3 span {
+        font-size: 21px;
+    }
+
+    .milestone-line {
+        margin: 10px auto;
+    }
+
+    .photo-card {
+        height: 210px;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+    .page {
+        padding: 15px 12px 35px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        border-radius: 22px;
+        padding: 18px 12px;
+        margin-bottom: 30px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+        padding: 8px 9px;
+    }
+
+    .page-header {
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .crest {
+        width: 65px;
+        height: 80px;
+    }
+
+    .header-title h1 {
+        font-size: 25px;
+    }
+
+    .header-title p {
+        font-size: 10px;
+        letter-spacing: 4px;
+    }
+
+    .edit-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .history-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .center-column {
+        grid-column: auto;
+        grid-row: auto;
+        padding: 20px 12px;
+    }
+
+    .club-heading {
+        justify-content: center;
+    }
+
+    .club-name h2 {
+        font-size: 21px;
+    }
+
+    .milestones {
+        display: flex;
+        gap: 15px;
+    }
+
+    .milestone {
+        flex-direction: row;
+        text-align: left;
+        align-items: flex-start;
+    }
+
+    .milestone-line {
+        margin: 10px 0;
+    }
+
+    .milestone h3 {
+        font-size: 22px;
+    }
+
+    .milestone h3 span {
+        font-size: 24px;
+    }
+
+    .photo-column {
+        gap: 18px;
+    }
+
+    .photo-card {
+        height: 230px;
+    }
+
+    .history-footer {
+        margin-top: 25px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
 </head>
-<body class="stadium-atmosphere min-h-screen relative selection:bg-goldPrimary selection:text-navyDeep">
 
-    <!-- Top Floodlight Beams Overlay -->
-    <div class="floodlight-beams pointer-events-none fixed inset-0 z-0"></div>
+<body>
 
-    <!-- Subtle Stadium Architectural Texture Overlay -->
-    <div class="pointer-events-none fixed inset-0 z-0 opacity-[0.06]" 
-         style="background-image: radial-gradient(rgba(255,255,255,0.4) 1px, transparent 1px); background-size: 28px 28px;">
-    </div>
+<div class="page">
 
-    <!-- Faint Center Background Watermark Crest -->
-    <div class="pointer-events-none fixed inset-0 z-0 flex items-center justify-center overflow-hidden">
-        <svg class="w-[520px] h-[520px] md:w-[680px] md:h-[680px] opacity-[0.045] text-sky-200 transform translate-y-6" viewBox="0 0 240 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Crown -->
-            <path d="M72 56L84 32L102 48L120 24L138 48L156 32L168 56H72Z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
-            <rect x="74" y="62" width="92" height="10" rx="3" stroke="currentColor" stroke-width="4"/>
-            <circle cx="84" cy="26" r="4" fill="currentColor"/>
-            <circle cx="120" cy="18" r="5" fill="currentColor"/>
-            <circle cx="156" cy="26" r="4" fill="currentColor"/>
-            <!-- Outer Crest Rings -->
-            <circle cx="120" cy="164" r="86" stroke="currentColor" stroke-width="8"/>
-            <circle cx="120" cy="164" r="72" stroke="currentColor" stroke-width="4"/>
-            <!-- Diagonal Sash -->
-            <line x1="62" y1="218" x2="178" y2="110" stroke="currentColor" stroke-width="10"/>
-            <!-- ACF Monogram Watermark -->
-            <text x="120" y="186" text-anchor="middle" fill="currentColor" font-family="Cinzel, serif" font-weight="800" font-size="64" letter-spacing="-3">ACF</text>
+    <!-- WATERMARK -->
+    <div class="watermark">
+        <svg viewBox="0 0 240 280" fill="none">
+            <circle cx="120" cy="164" r="86" stroke="#E8B955" stroke-width="8"/>
+            <circle cx="120" cy="164" r="72" stroke="#E8B955" stroke-width="4"/>
+            <path d="M72 56L84 32L102 48L120 24L138 48L156 32L168 56H72Z" stroke="#E8B955" stroke-width="5"/>
+            <text x="120" y="186" text-anchor="middle" fill="#E8B955" font-family="Cinzel" font-size="55">ACF</text>
         </svg>
     </div>
 
-    <!-- Discreet Top-Right Floating Toolbar -->
-    <div class="fixed top-3 right-3 sm:top-5 sm:right-6 z-40 flex items-center gap-2">
-        <button id="toggleEditModeBtn" 
-                onclick="toggleEditMode()"
-                class="group flex items-center gap-2 px-3.5 py-2 rounded-full bg-navyDeep/80 hover:bg-navyMid/95 border border-goldPrimary/40 hover:border-goldPrimary text-xs font-montserrat tracking-wider text-goldPrimary shadow-lg backdrop-blur-md transition-all duration-300 cursor-pointer"
-                title="Customize photos with your own URLs or local files">
-            <svg class="w-3.5 h-3.5 text-goldPrimary transition-transform duration-300 group-hover:rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-            </svg>
-            <span id="editModeLabel" class="hidden sm:inline">Customize Photos</span>
-            <span class="sm:hidden">Photos</span>
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <div class="logo">
+            ARSELEN <span>C.F.</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="history.html" class="active">Historique</a></li>
+            <li><a href="Stadium.html">Stadium</a></li>
+            <li><a href="ticket.html">Passes</a></li>
+            <li><a href="apple.html">Apple</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- HEADER -->
+    <header class="page-header">
+
+        <svg class="crest" viewBox="0 0 120 145" fill="none">
+            <path d="M35 30L41 16L51 25L60 11L69 25L79 16L85 30H35Z" fill="#E8B955"/>
+            <rect x="36" y="33" width="48" height="5" rx="2" fill="#E8B955"/>
+            <circle cx="60" cy="88" r="46" fill="#061224" stroke="#E8B955" stroke-width="3.5"/>
+            <circle cx="60" cy="88" r="39.5" stroke="white" stroke-width="2.5"/>
+            <path d="M32 115L88 61" stroke="#E8B955" stroke-width="5"/>
+            <text x="60" y="99" text-anchor="middle" fill="white" font-family="Cinzel" font-weight="800" font-size="33">ACF</text>
+        </svg>
+
+        <div class="header-title">
+            <h1>OUR <span>HISTORY</span></h1>
+            <p>EST. 1924</p>
+        </div>
+
+    </header>
+
+    <!-- PHOTO EDITING TOOLBAR -->
+    <div class="edit-toolbar">
+
+        <button class="edit-button" id="editBtn" onclick="toggleEditMode()">
+            ✎ CUSTOMIZE PHOTOS
         </button>
 
-        <button id="resetPhotosBtn" 
-                onclick="resetAllPhotos()"
-                class="hidden items-center gap-1.5 px-3 py-2 rounded-full bg-red-950/80 hover:bg-red-900/90 border border-red-400/40 text-xs font-montserrat text-red-200 shadow-lg backdrop-blur-md transition-all duration-300 cursor-pointer"
-                title="Restore default heritage photographs">
-            <span>Reset</span>
+        <button class="edit-button reset" id="resetBtn" onclick="resetAllPhotos()" hidden>
+            ↺ RESET PHOTOS
         </button>
+
     </div>
 
-    <!-- Main Poster Container -->
-    <main class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-5 pb-6 sm:pt-6 sm:pb-8 min-h-screen flex flex-col justify-between gap-6">
+    <!-- MAIN HISTORY -->
+    <main class="history-layout">
 
-        <!-- MENU DE NAVIGATION -->
-        <nav aria-label="Main Navigation" class="w-full max-w-4xl mx-auto pr-0 sm:pr-28">
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3 rounded-full bg-navyMid/75 border border-goldPrimary/40 shadow-[0_0_20px_rgba(232,185,85,0.12)] backdrop-blur-md">
-                <a href="home.html" class="font-cinzel font-bold text-sm sm:text-base tracking-widest text-white hover:text-goldPrimary transition-colors">
-                    ARSELEN <span class="text-goldPrimary">C.F.</span>
-                </a>
-                <ul class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 font-montserrat text-xs font-semibold uppercase tracking-wider">
-                    <li>
-                        <a href="index.html" class="block px-3.5 py-1.5 rounded-full text-slateMuted hover:text-white hover:bg-white/10 transition-all duration-300">
-                            Home
-                        </a>
-                    </li>
-                    <li>
-                        <a href="history.html" aria-current="page" class="block px-3.5 py-1.5 rounded-full bg-gradient-to-r from-goldPrimary to-goldDark text-navyDeep font-bold shadow-[0_0_14px_rgba(232,185,85,0.4)] transition-all duration-300">
-                            Historique
-                        </a>
-                    </li>
-                    <li>
-                        <a href="stadium.html" class="block px-3.5 py-1.5 rounded-full text-slateMuted hover:text-white hover:bg-white/10 transition-all duration-300">
-                            Stadium
-                        </a>
-                    </li>
-                      <li>
-                        <a href="ticket.html" class="block px-3.5 py-1.5 rounded-full text-slateMuted hover:text-white hover:bg-white/10 transition-all duration-300">
-                            Stadium
-                        </a>
-                    </li>
-                    <li>
-                        <a href="apple.html" class="block px-3.5 py-1.5 rounded-full text-slateMuted hover:text-white hover:bg-white/10 transition-all duration-300">
-                            Apple
-                        </a>
-                    </li>
-                     <li>
-                        <a href="ticket.html" class="block px-3.5 py-1.5 rounded-full text-slateMuted hover:text-white hover:bg-white/10 transition-all duration-300">
-                            Passes
-                        </a>
-                    </li>
-                </ul>
+        <!-- LEFT PHOTOS -->
+        <section class="photo-column">
+
+            <div class="photo-card" onclick="handleCardClick('left-top')">
+                <div class="photo-inner">
+                    <img id="img-left-top"
+                    src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=900&q=80"
+                    alt="Vintage football team"
+                    class="photo-vintage">
+
+                    <div class="photo-overlay"></div>
+
+                    <div class="photo-caption">
+                        <span>FOUNDING ERA • 1924</span>
+                        <span class="edit-label">VIEW</span>
+                    </div>
+                </div>
             </div>
-        </nav>
-        
-        <!-- 3-Column Primary Grid Structure -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 xl:gap-12 items-stretch my-auto">
 
-            <!-- =========================================================
-                 LEFT COLUMN: 3 Stacked Heritage Photographs
-            ========================================================== -->
-            <section aria-label="Club Archive Photographs Left" class="lg:col-span-4 flex flex-col justify-between gap-5 sm:gap-6 order-2 lg:order-1">
-                
-                <!-- Card 1: Vintage Black & White Classic Team Portrait -->
-                <div class="metallic-frame aspect-[16/10] w-full group cursor-pointer" onclick="handleCardClick('left-top')">
-                    <div class="metallic-frame-inner">
-                        <img id="img-left-top"
-                             src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=900&q=80"
-                             onerror="this.src='https://placehold.co/800x500/0B192C/E8B955?text=1920s+Founding+Squad'"
-                             alt="Arselen C.F. Vintage Black-and-White Founding Squad Portrait"
-                             class="w-full h-full object-cover photo-vintage-bw transition-transform duration-700 ease-out group-hover:scale-105">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15 opacity-60 group-hover:opacity-90 transition-opacity duration-300"></div>
-                        <div class="card-overlay-badge absolute bottom-2.5 left-3 right-3 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <span class="text-[11px] font-montserrat uppercase tracking-widest text-goldPrimary font-semibold">Founding Era • 1924</span>
-                            <span class="text-[11px] bg-black/70 border border-goldPrimary/40 text-white px-2 py-0.5 rounded">View / Edit</span>
-                        </div>
+            <div class="photo-card" onclick="handleCardClick('left-mid')">
+                <div class="photo-inner">
+                    <img id="img-left-mid"
+                    src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80"
+                    alt="Football championship"
+                    class="photo-retro">
+
+                    <div class="photo-overlay"></div>
+
+                    <div class="photo-caption">
+                        <span>GOLDEN GENERATION • 1966</span>
+                        <span class="edit-label">VIEW</span>
                     </div>
                 </div>
+            </div>
 
-                <!-- Card 2: Retro Color Team Lineup Posing with Silver Trophy -->
-                <div class="metallic-frame aspect-[16/10] w-full group cursor-pointer" onclick="handleCardClick('left-mid')">
-                    <div class="metallic-frame-inner">
-                        <img id="img-left-mid"
-                             src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80"
-                             onerror="this.src='https://placehold.co/800x500/0B192C/E8B955?text=1960s+Championship+Lineup'"
-                             alt="Arselen C.F. Retro Color Team Lineup with Silver Trophy"
-                             class="w-full h-full object-cover photo-retro-color transition-transform duration-700 ease-out group-hover:scale-105">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15 opacity-60 group-hover:opacity-90 transition-opacity duration-300"></div>
-                        <div class="card-overlay-badge absolute bottom-2.5 left-3 right-3 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <span class="text-[11px] font-montserrat uppercase tracking-widest text-goldPrimary font-semibold">Golden Generation • 1966</span>
-                            <span class="text-[11px] bg-black/70 border border-goldPrimary/40 text-white px-2 py-0.5 rounded">View / Edit</span>
-                        </div>
+            <div class="photo-card" onclick="handleCardClick('left-bot')">
+                <div class="photo-inner">
+                    <img id="img-left-bot"
+                    src="noir et blan.webp"
+                    alt="Historic football team"
+                    class="photo-modern">
+
+                    <div class="photo-overlay"></div>
+
+                    <div class="photo-caption">
+                        <span>CONTINENTAL TRIUMPH • 1998</span>
+                        <span class="edit-label">VIEW</span>
                     </div>
                 </div>
+            </div>
 
-                <!-- Card 3: Historic Team Squad Photo in White Kits -->
-                <div class="metallic-frame aspect-[16/10] w-full group cursor-pointer" onclick="handleCardClick('left-bot')">
-                    <div class="metallic-frame-inner">
-                        <img id="img-left-bot"
-                             src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=900&q=80"
-                             onerror="this.src='https://placehold.co/800x500/0B192C/E8B955?text=Historic+White+Kits+Squad'"
-                             alt="Arselen C.F. Historic Squad in White Kits"
-                             class="w-full h-full object-cover photo-historic-squad transition-transform duration-700 ease-out group-hover:scale-105">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15 opacity-60 group-hover:opacity-90 transition-opacity duration-300"></div>
-                        <div class="card-overlay-badge absolute bottom-2.5 left-3 right-3 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <span class="text-[11px] font-montserrat uppercase tracking-widest text-goldPrimary font-semibold">Continental Triumph • 1998</span>
-                            <span class="text-[11px] bg-black/70 border border-goldPrimary/40 text-white px-2 py-0.5 rounded">View / Edit</span>
-                        </div>
-                    </div>
+        </section>
+
+        <!-- CENTER -->
+        <section class="center-column">
+
+            <div class="club-heading">
+
+                <svg class="small-crest" viewBox="0 0 120 145" fill="none">
+                    <path d="M35 30L41 16L51 25L60 11L69 25L79 16L85 30H35Z" fill="#E8B955"/>
+                    <rect x="36" y="33" width="48" height="5" rx="2" fill="#E8B955"/>
+                    <circle cx="60" cy="88" r="46" fill="#061224" stroke="#E8B955" stroke-width="3.5"/>
+                    <circle cx="60" cy="88" r="39.5" stroke="white" stroke-width="2.5"/>
+                    <path d="M32 115L88 61" stroke="#E8B955" stroke-width="5"/>
+                    <text x="60" y="99" text-anchor="middle" fill="white" font-family="Cinzel" font-weight="800" font-size="33">ACF</text>
+                </svg>
+
+                <div class="club-name">
+                    <h2>ARSELEN C.F.</h2>
+                    <p>HISTORY</p>
                 </div>
 
-            </section>
+            </div>
 
-            <!-- =========================================================
-                 CENTER COLUMN: Club Header Emblem & 3 Historic Milestones
-            ========================================================== -->
-            <section aria-label="Arselen C.F. Heritage Milestones" class="lg:col-span-4 flex flex-col justify-between py-2 sm:py-3 px-1 sm:px-3 order-1 lg:order-2">
-                
-                <!-- Top Club Header: Crest + ARSELEN C.F. + HISTORY -->
-                <header class="flex items-center justify-center lg:justify-start gap-3.5 sm:gap-4 mb-8 lg:mb-4">
-                    <div class="shrink-0 w-16 h-16 sm:w-[74px] sm:h-[74px] flex items-center justify-center drop-shadow-[0_4px_14px_rgba(232,185,85,0.28)]">
-                        <svg viewBox="0 0 120 145" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#FBE295"/>
-                                    <stop offset="50%" stop-color="#E8B955"/>
-                                    <stop offset="100%" stop-color="#B38326"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M35 30L41 16L51 25L60 11L69 25L79 16L85 30H35Z" fill="url(#crestGold)"/>
-                            <rect x="36" y="33" width="48" height="5" rx="2" fill="url(#crestGold)"/>
-                            <circle cx="41" cy="13" r="2.5" fill="#FBE295"/>
-                            <circle cx="60" cy="8" r="3" fill="#FBE295"/>
-                            <circle cx="79" cy="13" r="2.5" fill="#FBE295"/>
-                            <circle cx="60" cy="88" r="46" fill="#061224" stroke="url(#crestGold)" stroke-width="3.5"/>
-                            <circle cx="60" cy="88" r="39.5" stroke="#FFFFFF" stroke-width="2.5"/>
-                            <path d="M32 115L88 61" stroke="url(#crestGold)" stroke-width="5" stroke-linecap="round"/>
-                            <text x="60" y="99" text-anchor="middle" fill="#FFFFFF" font-family="Cinzel, serif" font-weight="800" font-size="33" letter-spacing="-2">ACF</text>
-                        </svg>
+            <!-- MILESTONES -->
+            <div class="milestones">
+
+                <article class="milestone">
+
+                    <div class="milestone-icon">🏆</div>
+
+                    <div>
+                        <h3>
+                            Our first
+                            <span>Champions League</span>
+                        </h3>
+
+                        <div class="milestone-line"></div>
+
+                        <p>
+                            A historic moment that will always
+                            be in our hearts.
+                        </p>
                     </div>
 
-                    <div class="flex flex-col">
-                        <h1 class="font-cinzel font-bold text-2xl sm:text-[31px] xl:text-[35px] tracking-[0.04em] text-white leading-none drop-shadow-sm">
-                            ARSELEN C.F.
-                        </h1>
-                        <div class="flex items-center gap-2.5 mt-2.5">
-                            <span class="h-[1.5px] flex-1 bg-gradient-to-r from-goldPrimary/40 to-goldPrimary"></span>
-                            <span class="font-montserrat font-semibold text-xs sm:text-[13px] tracking-[0.42em] text-goldPrimary uppercase pl-[0.42em]">
-                                HISTORY
-                            </span>
-                            <span class="h-[1.5px] flex-1 bg-gradient-to-l from-goldPrimary/40 to-goldPrimary"></span>
-                        </div>
+                </article>
+
+                <article class="milestone">
+
+                    <div class="milestone-icon">🤝</div>
+
+                    <div>
+                        <h3>
+                            Our first
+                            <span>Match</span>
+                        </h3>
+
+                        <div class="milestone-line"></div>
+
+                        <p>
+                            The beginning of a great journey
+                            and an unforgettable adventure.
+                        </p>
                     </div>
-                </header>
 
-                <!-- 3 Vertical Milestones Container -->
-                <div class="flex flex-col justify-center gap-7 sm:gap-9 my-auto">
+                </article>
 
-                    <!-- MILESTONE 1 -->
-                    <article class="milestone-item flex items-start gap-4 sm:gap-5">
-                        <div class="milestone-icon shrink-0 w-12 h-14 sm:w-14 sm:h-16 pt-1 flex items-center justify-center">
-                            <svg viewBox="0 0 64 76" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <linearGradient id="trophyGrad" x1="12" y1="6" x2="52" y2="68" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#FCE49C"/>
-                                        <stop offset="45%" stop-color="#E8B955"/>
-                                        <stop offset="100%" stop-color="#A67921"/>
-                                    </linearGradient>
-                                </defs>
-                                <path d="M18 14C9 14 6 22 8 30C10 37 16 40 22 41" stroke="url(#trophyGrad)" stroke-width="3.5" stroke-linecap="round"/>
-                                <path d="M46 14C55 14 58 22 56 30C54 37 48 40 42 41" stroke="url(#trophyGrad)" stroke-width="3.5" stroke-linecap="round"/>
-                                <path d="M17 10H47L44 33C43 43 38 49 32 49C26 49 21 43 20 33L17 10Z" fill="url(#trophyGrad)"/>
-                                <rect x="15" y="8" width="34" height="3.5" rx="1.75" fill="#FFF0BD"/>
-                                <path d="M29 49H35L37 61H27L29 49Z" fill="url(#trophyGrad)"/>
-                                <rect x="21" y="61" width="22" height="4.5" rx="1.5" fill="url(#trophyGrad)"/>
-                                <rect x="18" y="66" width="28" height="5" rx="2" fill="#B88728"/>
-                            </svg>
-                        </div>
+                <article class="milestone">
 
-                        <div class="flex flex-col">
-                            <h2 class="font-playfair leading-[1.08]">
-                                <span class="block text-white font-semibold text-2xl sm:text-[26px] tracking-tight">our first</span>
-                                <span class="block text-gold-gradient font-bold text-[27px] sm:text-[31px] tracking-tight">champions league</span>
-                            </h2>
-                            <div class="w-9 h-[2.5px] bg-goldPrimary rounded-full my-2.5"></div>
-                            <p class="font-inter text-slateMuted text-sm sm:text-[14.5px] leading-relaxed max-w-[260px]">
-                                A historic moment that will always be in our hearts.
-                            </p>
-                        </div>
-                    </article>
+                    <div class="milestone-icon">👑</div>
 
-                    <!-- MILESTONE 2 -->
-                    <article class="milestone-item flex items-start gap-4 sm:gap-5">
-                        <div class="milestone-icon shrink-0 w-12 h-14 sm:w-14 sm:h-16 pt-1 flex items-center justify-center">
-                            <svg viewBox="0 0 68 56" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <linearGradient id="handGrad" x1="8" y1="10" x2="60" y2="48" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#FCE49C"/>
-                                        <stop offset="50%" stop-color="#E8B955"/>
-                                        <stop offset="100%" stop-color="#B08124"/>
-                                    </linearGradient>
-                                </defs>
-                                <path d="M4 22L14 14L23 27L12 35L4 22Z" stroke="url(#handGrad)" stroke-width="3" stroke-linejoin="round"/>
-                                <path d="M64 22L54 14L45 27L56 35L64 22Z" stroke="url(#handGrad)" stroke-width="3" stroke-linejoin="round"/>
-                                <path d="M22 25L31 17C33.5 15 37 15 39.5 17L46 23" stroke="url(#handGrad)" stroke-width="3" stroke-linecap="round"/>
-                                <path d="M35 19L28 25.5C26.5 27 26.5 29.5 28 31C29.5 32.5 32 32.5 33.5 31L39 26L49 35C50.5 36.5 50.5 39 49 40.5C47.5 42 45 42 43.5 40.5L36 33.5" stroke="url(#handGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M16 33L28 44C29.5 45.5 32 45.5 33.5 44C35 42.5 35 40 33.5 38.5L24 30" stroke="url(#handGrad)" stroke-width="3" stroke-linecap="round"/>
-                                <path d="M33.5 44L37.5 47.5C39 49 41.5 49 43 47.5C44.5 46 44.5 43.5 43 42L38 37.5" stroke="url(#handGrad)" stroke-width="3" stroke-linecap="round"/>
-                            </svg>
-                        </div>
+                    <div>
+                        <h3>
+                            Our
+                            <span>Legends</span>
+                        </h3>
 
-                        <div class="flex flex-col">
-                            <h2 class="font-playfair leading-[1.08]">
-                                <span class="block text-white font-semibold text-2xl sm:text-[26px] tracking-tight">our first</span>
-                                <span class="block text-gold-gradient font-bold text-[28px] sm:text-[32px] tracking-tight">match</span>
-                            </h2>
-                            <div class="w-9 h-[2.5px] bg-goldPrimary rounded-full my-2.5"></div>
-                            <p class="font-inter text-slateMuted text-sm sm:text-[14.5px] leading-relaxed max-w-[250px]">
-                                The beginning of a great journey.
-                            </p>
-                        </div>
-                    </article>
+                        <div class="milestone-line"></div>
 
-                    <!-- MILESTONE 3 -->
-                    <article class="milestone-item flex items-start gap-4 sm:gap-5">
-                        <div class="milestone-icon shrink-0 w-12 h-14 sm:w-14 sm:h-16 pt-1 flex items-center justify-center">
-                            <svg viewBox="0 0 64 56" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <linearGradient id="crownGrad" x1="10" y1="8" x2="54" y2="48" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#FCE49C"/>
-                                        <stop offset="50%" stop-color="#E8B955"/>
-                                        <stop offset="100%" stop-color="#AA7B20"/>
-                                    </linearGradient>
-                                </defs>
-                                <path d="M12 38L8 18L22 27L32 12L42 27L56 18L52 38H12Z" fill="url(#crownGrad)"/>
-                                <circle cx="8" cy="14" r="3" fill="#FCE49C"/>
-                                <circle cx="32" cy="8" r="3.5" fill="#FCE49C"/>
-                                <circle cx="56" cy="14" r="3" fill="#FCE49C"/>
-                                <rect x="12" y="41" width="40" height="5.5" rx="2" fill="url(#crownGrad)"/>
-                            </svg>
-                        </div>
+                        <p>
+                            The players who made history
+                            and inspired generations.
+                        </p>
+                    </div>
 
-                        <div class="flex flex-col">
-                            <h2 class="font-playfair leading-[1.08]">
-                                <span class="block text-white font-semibold text-2xl sm:text-[26px] tracking-tight">our</span>
-                                <span class="block text-gold-gradient font-bold text-[28px] sm:text-[32px] tracking-tight">legends</span>
-                            </h2>
-                            <div class="w-9 h-[2.5px] bg-goldPrimary rounded-full my-2.5"></div>
-                            <p class="font-inter text-slateMuted text-sm sm:text-[14.5px] leading-relaxed max-w-[250px]">
-                                The players who made history.
-                            </p>
-                        </div>
-                    </article>
+                </article>
 
-                </div>
+            </div>
 
-                <div class="hidden lg:block h-2"></div>
-            </section>
+        </section>
 
-            <!-- =========================================================
-                 RIGHT COLUMN: 3 Stacked Glory & Legends Photographs
-            ========================================================== -->
-            <section aria-label="Club Archive Photographs Right" class="lg:col-span-4 flex flex-col justify-between gap-5 sm:gap-6 order-3">
-                
-                <!-- Card 4 -->
-                <div class="metallic-frame aspect-[16/10] w-full group cursor-pointer" onclick="handleCardClick('right-top')">
-                    <div class="metallic-frame-inner">
-                        <img id="img-right-top"
-                             src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80"
-                             onerror="this.src='https://placehold.co/800x500/0B192C/E8B955?text=Champions+League+Glory+%237'"
-                             alt="Arselen C.F. Player Lifting Trophy Under Stadium Floodlights"
-                             class="w-full h-full object-cover photo-ucl-night transition-transform duration-700 ease-out group-hover:scale-105">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15 opacity-60 group-hover:opacity-90 transition-opacity duration-300"></div>
-                        <div class="card-overlay-badge absolute bottom-2.5 left-3 right-3 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <span class="text-[11px] font-montserrat uppercase tracking-widest text-goldPrimary font-semibold">European Glory • #7</span>
-                            <span class="text-[11px] bg-black/70 border border-goldPrimary/40 text-white px-2 py-0.5 rounded">View / Edit</span>
-                        </div>
+        <!-- RIGHT PHOTOS -->
+        <section class="photo-column">
+
+            <div class="photo-card" onclick="handleCardClick('right-top')">
+                <div class="photo-inner">
+                    <img id="i"
+                    src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80"
+                    alt="European football glory"
+                    class="photo-modern">
+
+                    <div class="photo-overlay"></div>
+
+                    <div class="photo-caption">
+                        <span>EUROPEAN GLORY • #7</span>
+                        <span class="edit-label">VIEW</span>
                     </div>
                 </div>
+            </div>
 
-                <!-- Card 5 -->
-                <div class="metallic-frame aspect-[16/10] w-full group cursor-pointer" onclick="handleCardClick('right-mid')">
-                    <div class="metallic-frame-inner">
-                        <img id="img-right-mid"
-                             src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=900&q=80"
-                             onerror="this.src='https://placehold.co/800x500/0B192C/E8B955?text=Historic+Pitch-Side+Ceremony'"
-                             alt="Historic Pitch-Side Handshake Ceremony Between Captains and Officials"
-                             class="w-full h-full object-cover photo-handshake-ceremony transition-transform duration-700 ease-out group-hover:scale-105">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15 opacity-60 group-hover:opacity-90 transition-opacity duration-300"></div>
-                        <div class="card-overlay-badge absolute bottom-2.5 left-3 right-3 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <span class="text-[11px] font-montserrat uppercase tracking-widest text-goldPrimary font-semibold">Inaugural Kickoff • 1924</span>
-                            <span class="text-[11px] bg-black/70 border border-goldPrimary/40 text-white px-2 py-0.5 rounded">View / Edit</span>
-                        </div>
+            <div class="photo-card" onclick="handleCardClick('right-mid')">
+                <div class="photo-inner">
+                    <img id=""
+                    src="jj.jpg"
+                    alt="Historic football ceremony"
+                    class="photo-retro">
+
+                    <div class="photo-overlay"></div>
+
+                    <div class="photo-caption">
+                        <span>INAUGURAL KICKOFF • 1924</span>
+                        <span class="edit-label">VIEW</span>
                     </div>
                 </div>
+            </div>
 
-                <!-- Card 6 -->
-                <div class="metallic-frame aspect-[16/10] w-full group cursor-pointer" onclick="handleCardClick('right-bot')">
-                    <div class="metallic-frame-inner">
-                        <img id="img-right-bot"
-                             src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80"
-                             onerror="this.src='https://placehold.co/800x500/0B192C/E8B955?text=Icons+%26+Club+Legends'"
-                             alt="Legendary Arselen C.F. Players in Iconic White Kits"
-                             class="w-full h-full object-cover photo-legends-montage transition-transform duration-700 ease-out group-hover:scale-105">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15 opacity-60 group-hover:opacity-90 transition-opacity duration-300"></div>
-                        <div class="card-overlay-badge absolute bottom-2.5 left-3 right-3 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <span class="text-[11px] font-montserrat uppercase tracking-widest text-goldPrimary font-semibold">Icons & Club Legends</span>
-                            <span class="text-[11px] bg-black/70 border border-goldPrimary/40 text-white px-2 py-0.5 rounded">View / Edit</span>
-                        </div>
+            <div class="photo-card" onclick="handleCardClick('right-bot')">
+                <div class="photo-inner">
+                    <img id="img-right-bot"
+                    src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80"
+                    alt="Club legends"
+                    class="photo-modern">
+
+                    <div class=""></div>
+
+                    <div class="photo-caption">
+                        <span>ICONS & CLUB LEGENDS</span>
+                        <span class="edit-label">VIEW</span>
                     </div>
                 </div>
+            </div>
 
-            </section>
+        </section>
 
-        </div>
     </main>
+
+    <!-- FOOTER -->
+    <footer class="history-footer">
+        <h3>ARSELEN C.F.</h3>
+        <p>Our history. Our pride. Our legacy.</p>
+    </footer>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+
+const defaultPhotos = {
+    "left-top": "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=900&q=80",
+    "left-mid": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80",
+    "left-bot": "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=900&q=80",
+    "right-top": "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80",
+    "right-mid": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=900&q=80",
+    "right-bot": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80"
+};
+
+let editMode = false;
+
+function toggleEditMode() {
+
+    editMode = !editMode;
+
+    document.body.classList.toggle("edit-mode", editMode);
+
+    document.getElementById("editBtn").textContent =
+        editMode ? "✓ FINISH CUSTOMIZATION" : "✎ CUSTOMIZE PHOTOS";
+
+    document.getElementById("resetBtn").hidden = !editMode;
+
+    document.querySelectorAll(".edit-label").forEach(label => {
+        label.textContent = editMode ? "EDIT PHOTO" : "VIEW";
+    });
+
+}
+
+function handleCardClick(id) {
+
+    if (!editMode) {
+        return;
+    }
+
+    const newUrl = prompt(
+        "Enter the URL of your new photo:"
+    );
+
+    if (newUrl && newUrl.trim()) {
+
+        try {
+            const url = new URL(newUrl.trim());
+
+            if (!["http:", "https:"].includes(url.protocol)) {
+                alert("Please enter a valid HTTP or HTTPS image URL.");
+                return;
+            }
+
+            const img = document.getElementById("img-" + id);
+
+            img.src = url.href;
+
+            img.onerror = function() {
+                alert("The image could not be loaded. Check the URL.");
+                img.src = defaultPhotos[id];
+            };
+
+        } catch (error) {
+            alert("Invalid image URL.");
+        }
+    }
+
+}
+
+function resetAllPhotos() {
+
+    const confirmReset = confirm(
+        "Restore all original photos?"
+    );
+
+    if (!confirmReset) return;
+
+    Object.keys(defaultPhotos).forEach(id => {
+
+        document.getElementById("img-" + id).src =
+            defaultPhotos[id];
+
+    });
+
+}
+
+</script>
 
 </body>
 </html>

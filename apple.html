@@ -1,0 +1,901 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoora Live - ARSELEN C.F.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #040E1C;
+    --navy-light: #07172E;
+    --navy-card: #0A1B32;
+    --gold: #E8B955;
+    --gold-light: #F5D88A;
+    --gold-dark: #AA822B;
+    --white: #F5F5F5;
+    --silver: #9BA8B8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    color: var(--white);
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 15% 10%, rgba(232,185,85,.12), transparent 40%),
+        radial-gradient(ellipse at 85% 15%, rgba(232,185,85,.08), transparent 40%),
+        linear-gradient(180deg, #040E1C, #07172E 55%, #020812);
+    overflow-x: hidden;
+}
+
+.page {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    padding: 22px 3% 50px;
+}
+
+/* DECORATION LUMINEUSE */
+
+.page::before {
+    content: "";
+    position: absolute;
+    width: 35px;
+    height: 120%;
+    top: -10%;
+    left: 54%;
+    background: linear-gradient(
+        transparent,
+        rgba(232,185,85,.7),
+        transparent
+    );
+    transform: rotate(27deg);
+    opacity: .13;
+    pointer-events: none;
+}
+
+.page::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .10;
+    background-image: radial-gradient(
+        rgba(232,185,85,.5) .7px,
+        transparent .7px
+    );
+    background-size: 8px 8px;
+}
+
+/* =================================
+   MENU DE NAVIGATION
+================================= */
+
+.navbar {
+    position: relative;
+    z-index: 10;
+    max-width: 1150px;
+    margin: 0 auto 45px;
+    padding: 14px 28px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    background: rgba(4,14,28,.90);
+    border: 1px solid rgba(232,185,85,.45);
+    border-radius: 50px;
+    backdrop-filter: blur(14px);
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,.45),
+        0 0 20px rgba(232,185,85,.06);
+}
+
+.logo {
+    font-family: 'Cinzel', serif;
+    font-size: 21px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 1.5px;
+    color: white;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #D5DCE5;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 10px 14px;
+    border-radius: 25px;
+    transition: .3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold-light);
+    background: rgba(232,185,85,.10);
+    box-shadow: inset 0 0 0 1px rgba(232,185,85,.45);
+}
+
+/* =================================
+   HEADER
+================================= */
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.download {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.store {
+    border: 1px solid rgba(232,185,85,.55);
+    border-radius: 12px;
+    padding: 10px 15px;
+    min-width: 190px;
+    background: rgba(4,14,28,.85);
+    font-size: 12px;
+    color: var(--silver);
+}
+
+.store strong {
+    display: block;
+    font-size: 20px;
+    color: var(--white);
+}
+
+.app-icon {
+    width: 85px;
+    height: 85px;
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    background: linear-gradient(135deg, #493919, #07172E);
+    box-shadow: 0 0 20px rgba(232,185,85,.15);
+}
+
+.laliga {
+    margin-left: auto;
+    text-align: center;
+    color: var(--gold);
+    font-weight: 900;
+    font-size: 30px;
+    font-family: 'Cinzel', serif;
+}
+
+.laliga span {
+    display: block;
+    font-size: 58px;
+}
+
+/* =================================
+   MAIN LAYOUT
+================================= */
+
+.content {
+    display: grid;
+    grid-template-columns: 25% 29% 46%;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+    margin-top: 30px;
+    align-items: center;
+}
+
+/* LEFT SIDE */
+
+.left {
+    padding-top: 5px;
+}
+
+.brand {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(45px, 5vw, 75px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: .9;
+    letter-spacing: -3px;
+    color: white;
+}
+
+.brand .gold {
+    color: var(--gold);
+    font-size: 1.15em;
+    display: block;
+    margin-left: 35px;
+    transform: rotate(-8deg);
+}
+
+.description {
+    font-size: 19px;
+    font-weight: 800;
+    margin-top: 25px;
+    line-height: 1.5;
+}
+
+.description span {
+    color: var(--gold);
+    display: block;
+    font-size: 24px;
+}
+
+.features {
+    margin-top: 15px;
+    list-style: none;
+}
+
+.features li {
+    margin: 13px 0;
+    font-size: 15px;
+    color: #DCE3EC;
+}
+
+.features li::before {
+    content: "✔";
+    color: var(--gold);
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+.slogan {
+    margin-top: 65px;
+    font-size: 27px;
+    font-weight: bold;
+    font-style: italic;
+    transform: rotate(-7deg);
+}
+
+.slogan span {
+    color: var(--gold);
+    font-size: 38px;
+    display: block;
+}
+
+/* =================================
+   PHONE
+================================= */
+
+.phone-area {
+    display: flex;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.phone {
+    width: 275px;
+    height: 535px;
+    border: 8px solid #65717c;
+    border-radius: 48px;
+    padding: 9px;
+    background: #01060c;
+    transform: rotate(-7deg);
+    box-shadow:
+        0 0 25px rgba(232,185,85,.12),
+        0 20px 45px rgba(0,0,0,.5);
+}
+
+.screen {
+    height: 100%;
+    background: linear-gradient(#07172E, #10243A);
+    border-radius: 35px;
+    overflow: hidden;
+    padding: 15px 10px;
+}
+
+.notch {
+    width: 100px;
+    height: 19px;
+    background: #01060c;
+    border-radius: 15px;
+    margin: -15px auto 18px;
+}
+
+.phone-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.phone-header span {
+    color: var(--gold);
+}
+
+.tabs {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--gold);
+}
+
+.match-banner {
+    margin-top: 10px;
+    height: 125px;
+    border-radius: 10px;
+    padding: 10px;
+    background:
+        linear-gradient(transparent, #061c25),
+        repeating-linear-gradient(
+            90deg,
+            #34563B,
+            #24452F 15px,
+            #193A29 16px
+        );
+    display: flex;
+    align-items: end;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.watch {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: #07111D;
+    padding: 7px;
+    border-radius: 20px;
+    display: block;
+    width: fit-content;
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+.matches-title {
+    font-size: 13px;
+    margin: 18px 0 8px;
+    font-weight: bold;
+    color: var(--gold-light);
+}
+
+.match {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    background: #193347;
+    font-size: 9px;
+}
+
+.match strong {
+    font-size: 13px;
+    color: var(--gold-light);
+}
+
+.finished {
+    color: var(--gold);
+    font-size: 9px;
+}
+
+.phone-nav {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 14px;
+    font-size: 9px;
+    color: #b9cbd4;
+}
+
+/* =================================
+   RIGHT SIDE — STATISTIQUES
+================================= */
+
+.right {
+    padding: 25px 0 0 15px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 25px;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 5px;
+    border-bottom: 1px solid rgba(232,185,85,.22);
+}
+
+.stat-icon {
+    width: 85px;
+    height: 85px;
+    min-width: 75px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    background: rgba(7,23,46,.8);
+    box-shadow: 0 0 15px rgba(232,185,85,.08);
+}
+
+.stat-number {
+    color: var(--gold);
+    font-size: 39px;
+    font-weight: 900;
+}
+
+.stat-text {
+    font-size: 14px;
+    line-height: 1.4;
+    color: #D5DCE5;
+}
+
+/* =================================
+   SPONSORS
+================================= */
+
+.sponsors {
+    margin-top: 30px;
+    border: 1px solid rgba(232,185,85,.30);
+    border-radius: 14px;
+    background: rgba(7,23,46,.85);
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
+}
+
+.sponsor {
+    min-width: 65px;
+    padding: 14px 8px;
+    background: #132d42;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.ps {
+    color: white;
+    background: #0751a8;
+}
+
+.lays {
+    color: #fff;
+    background: #c6a400;
+    border-radius: 15px;
+}
+
+.master {
+    background: black;
+    color: #f13d34;
+}
+
+.fedex {
+    background: white;
+    color: #39217a;
+}
+
+.security {
+    text-align: center;
+    font-size: 11px;
+    color: var(--gold-light);
+}
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content {
+    animation: appear .8s ease both;
+}
+
+/* =================================
+   RESPONSIVE TABLETTES
+================================= */
+
+@media(max-width: 1050px) {
+    .content {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .right {
+        grid-column: 1 / -1;
+    }
+
+    .left {
+        text-align: center;
+    }
+
+    .slogan {
+        margin-top: 25px;
+    }
+}
+
+/* =================================
+   RESPONSIVE TÉLÉPHONES
+================================= */
+
+@media(max-width: 700px) {
+    .page {
+        padding: 15px 12px 35px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        border-radius: 22px;
+        padding: 18px 12px;
+        margin-bottom: 30px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+        padding: 8px 9px;
+    }
+
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .download {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .store {
+        min-width: 145px;
+        text-align: center;
+    }
+
+    .store strong {
+        font-size: 16px;
+    }
+
+    .app-icon {
+        width: 65px;
+        height: 65px;
+        font-size: 35px;
+    }
+
+    .laliga {
+        margin: 15px auto 0;
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+        margin-top: 25px;
+    }
+
+    .left {
+        text-align: center;
+    }
+
+    .brand .gold {
+        margin-left: 0;
+    }
+
+    .phone {
+        margin: 40px 0;
+    }
+
+    .right {
+        grid-column: auto;
+        padding: 15px 0;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+    }
+
+    .stat {
+        gap: 8px;
+    }
+
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        font-size: 22px;
+    }
+
+    .stat-number {
+        font-size: 26px;
+    }
+
+    .stat-text {
+        font-size: 10px;
+    }
+
+    .sponsors {
+        flex-wrap: wrap;
+    }
+
+    .slogan {
+        margin-top: 35px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- MENU ARSELEN C.F. -->
+    <nav class="navbar">
+
+        <div class="logo">
+            ARSELEN <span>C.F.</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="history.html">Historique</a></li>
+            <li><a href="Stadium.html">Stadium</a></li>
+            <li><a href="ticket.html">Passes</a></li>
+            <li><a href="apple.html" class="active">Apple</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="download">
+
+            <div class="store">
+                 Télécharger dans
+                <strong>l'App Store</strong>
+            </div>
+
+            <div class="app-icon">⚽</div>
+
+            <div class="store">
+                DISPONIBLE SUR
+                <strong>▶ Google Play</strong>
+            </div>
+
+        </div>
+
+        <div class="laliga">
+            <span>〽</span>
+            LALIGA
+        </div>
+
+    </header>
+
+    <!-- MAIN -->
+    <section class="content">
+
+        <!-- LEFT -->
+        <div class="left">
+
+            <div class="brand">
+                Hoora
+                <span class="gold">Live</span>
+            </div>
+
+            <div class="description">
+                L'APP QUI REGROUPE
+                <span>TOUT LE FOOT</span>
+            </div>
+
+            <ul class="features">
+                <li>Matchs en direct</li>
+                <li>Résultats en temps réel</li>
+                <li>Actualités</li>
+                <li>Classements</li>
+            </ul>
+
+            <div class="slogan">
+                <span>Le foot</span>
+                à portée de main !
+            </div>
+
+        </div>
+
+        <!-- PHONE -->
+        <div class="phone-area">
+
+            <div class="phone">
+
+                <div class="screen">
+
+                    <div class="notch"></div>
+
+                    <div class="phone-header">
+                        ☰
+                        <div>Hoora <span>Live</span></div>
+                        🔍
+                    </div>
+
+                    <div class="tabs">
+                        <span>À la une</span>
+                        <span>Matchs</span>
+                        <span>Actualités</span>
+                        <span>Classements</span>
+                    </div>
+
+                    <div class="match-banner">
+                        <div>
+                            Tous les matchs en direct
+                            <div class="watch">Voir maintenant ▶</div>
+                        </div>
+                    </div>
+
+                    <div class="matches-title">
+                        Derniers matchs
+                    </div>
+
+                    <div class="match">
+                        Real Madrid
+                        <strong>2 - 1</strong>
+                        Barcelona
+                    </div>
+
+                    <div class="match">
+                        PSG
+                        <strong>3 - 0</strong>
+                        Marseille
+                    </div>
+
+                    <div class="match">
+                        Man City
+                        <strong>4 - 2</strong>
+                        Liverpool
+                    </div>
+
+                    <div class="phone-nav">
+                        <span>🏠 Accueil</span>
+                        <span>⚽ Matchs</span>
+                        <span>📰 Actus</span>
+                        <span>🏆 Classements</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right">
+
+            <div class="stats">
+
+                <div class="stat">
+                    <div class="stat-icon">🏟</div>
+                    <div>
+                        <div class="stat-number">2</div>
+                        <div class="stat-text">Stades<br>en direct</div>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-icon">🏆</div>
+                    <div>
+                        <div class="stat-number">10</div>
+                        <div class="stat-text">Championnats<br>internationaux</div>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-icon">🏆</div>
+                    <div>
+                        <div class="stat-number">13</div>
+                        <div class="stat-text">Compétitions<br>majeures</div>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-icon">🏆</div>
+                    <div>
+                        <div class="stat-number">20</div>
+                        <div class="stat-text">Coupes<br>nationales</div>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-icon">🏆</div>
+                    <div>
+                        <div class="stat-number">7</div>
+                        <div class="stat-text">Ligues<br>européennes</div>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-icon">♟</div>
+                    <div>
+                        <div class="stat-number">14</div>
+                        <div class="stat-text">Tournois<br>et plus encore</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SPONSORS -->
+            <div class="sponsors">
+
+                <div class="sponsor ps">PS5</div>
+                <div class="sponsor lays">Lay's</div>
+                <div class="sponsor master">●●</div>
+                <div class="sponsor fedex">FedEx</div>
+
+                <div class="security">
+                    🛡️
+                    <br>
+                    Paiement sécurisé
+                    <br>
+                    100% fiable
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

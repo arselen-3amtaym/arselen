@@ -1,72 +1,226 @@
-<!DOCTYPE html>
-<html lang="fr">
 
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Stadium - Arselen C.F.</title>
-    <link rel="stylesheet" href="style.css">
+
+    <title>ARSELEN C.F. - Home</title>
+
+    <link rel="stylesheet" href="index.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body>
 
-    <div class="stadium-page">
+<!-- BACKGROUND -->
+<div class="background-glow"></div>
 
-        <!-- TITRE -->
-        <header>
-            <div class="stadium-icon">🏟️</div>
-            <h1>OUR <span>STADIUM</span></h1>
-        </header>
+<!-- NAVBAR -->
+<header class="navbar">
 
+    <a href="home.html" class="logo">
+        ARSELEN <span>C.F.</span>
+    </a>
 
-        <!-- GRANDE IMAGE -->
-        <section class="hero">
+    <nav>
+        <a href="index.html" class="active">HOME</a>
+        <a href="history.html">HISTORIQUE</a>
+        <a href="stadium.html">STADIUM</a>
+        <a href="ticket.html">PASSES</a>
+        <a href="apple.html">APPLE</a>
+    </nav>
 
-            <div class="player">
-                <img src="img1.png" alt="img1">
-            </div>
-
-            <div class="description">
-                <p>Plus qu'un stade...</p>
-                <strong>une passion !</strong>
-            </div>
-
-        </section>
+</header>
 
 
-        <!-- IMAGES DU STADE -->
-        <section class="gallery">
+<!-- HERO SECTION -->
+<section class="hero">
 
-            <div class="stadium-card big">
-                <img src="img2.png" alt="Vue intérieure du stade">
-                <div class="caption">
-                    📍 VUE INTÉRIEURE DU STADE
-                </div>
-            </div>
+    <div class="hero-content">
 
-            <div class="stadium-card">
-                <img src="img4.png" alt="Vue panoramique">
-                <div class="caption">
-                    📍 VUE PANORAMIQUE
-                </div>
-            </div>
+        <p class="eyebrow">WELCOME TO THE OFFICIAL CLUB</p>
 
-            <div class="stadium-card">
-                <img src="img6.webp" alt="Vue du stade">
-                <div class="caption">
-                    📍 VUE DE L'INTÉRIEUR
-                </div>
-            </div>
+        <h1>
+            ARSELEN<br>
+            <span>FOOTBALL CLUB</span>
+        </h1>
 
-        </section>
+        <p class="hero-description">
+            More than a club. A legacy.
+            A passion. A history written in gold.
+        </p>
 
+        <div class="hero-buttons">
+            <a href="history.html" class="btn primary">
+                DISCOVER OUR HISTORY
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
 
-        <!-- PETIT STADE -->
-        <div class="mini-stadium">
-            🏟️
+            <a href="ticket.html" class="btn secondary">
+                EXPLORE PASSES
+            </a>
         </div>
 
     </div>
 
+    <div class="hero-image">
+        <img src="ttt.png" alt="Football player">
+    </div>
+
+    <div class="hero-number">01</div>
+
+</section>
+
+
+<!-- CLUB STATISTICS -->
+<section class="stats">
+
+    <div class="stat-box">
+        <i class="fa-solid fa-trophy"></i>
+        <h2>25+</h2>
+        <p>TROPHIES</p>
+    </div>
+
+    <div class="stat-box">
+        <i class="fa-solid fa-users"></i>
+        <h2>100K+</h2>
+        <p>SUPPORTERS</p>
+    </div>
+
+    <div class="stat-box">
+        <i class="fa-solid fa-calendar-days"></i>
+        <h2>1924</h2>
+        <p>FOUNDED</p>
+    </div>
+
+    <div class="stat-box">
+        <i class="fa-solid fa-futbol"></i>
+        <h2>100%</h2>
+        <p>PASSION</p>
+    </div>
+
+</section>
+
+
+<!-- FEATURED SECTION -->
+<section class="featured">
+
+    <div class="section-heading">
+        <p>DISCOVER ARSELEN</p>
+        <h2>THE CLUB <span>EXPERIENCE</span></h2>
+        <div class="gold-line"></div>
+    </div>
+
+
+    <div class="feature-grid">
+
+        <!-- HISTORY -->
+        <a href="history.html" class="feature-card history-card">
+
+            <div class="feature-icon">
+                <i class="fa-solid fa-landmark"></i>
+            </div>
+
+            <div class="feature-text">
+                <p>OUR LEGACY</p>
+                <h3>HISTORIQUE</h3>
+                <span>Discover our story</span>
+            </div>
+
+            <i class="fa-solid fa-arrow-right arrow"></i>
+
+        </a>
+
+
+        <!-- STADIUM -->
+        <a href="stadium.html" class="feature-card stadium-card">
+
+            <div class="feature-icon">
+                <i class="fa-solid fa-building"></i>
+            </div>
+
+            <div class="feature-text">
+                <p>OUR HOME</p>
+                <h3>STADIUM</h3>
+                <span>Explore our stadium</span>
+            </div>
+
+            <i class="fa-solid fa-arrow-right arrow"></i>
+
+        </a>
+
+
+        <!-- PASSES -->
+        <a href="passes.html" class="feature-card passes-card">
+
+            <div class="feature-icon">
+                <i class="fa-solid fa-ticket"></i>
+            </div>
+
+            <div class="feature-text">
+                <p>JOIN THE EXPERIENCE</p>
+                <h3>PASSES</h3>
+                <span>Choose your experience</span>
+            </div>
+
+            <i class="fa-solid fa-arrow-right arrow"></i>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- CLUB MESSAGE -->
+<section class="club-message">
+
+    <div class="message-content">
+
+        <p>ONE CLUB. ONE FAMILY.</p>
+
+        <h2>
+            OUR PASSION<br>
+            <span>NEVER ENDS.</span>
+        </h2>
+
+        <a href="history.html" class="message-btn">
+            LEARN MORE
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+    <div class="message-decoration">ACF</div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-logo">
+        ARSELEN <span>C.F.</span>
+    </div>
+
+    <p>THE PRIDE. THE PASSION. THE LEGACY.</p>
+
+    <div class="socials">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+    </div>
+
+    <div class="copyright">
+        © 2026 ARSELEN C.F. | ALL RIGHTS RESERVED
+    </div>
+
+</footer>
+
 </body>
 </html>
+

@@ -1,84 +1,521 @@
+
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Stadium - Arselen C.F.</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Stadium - ARSELEN C.F.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #040E1C;
+    --navy-light: #07172E;
+    --navy-card: #0A1B32;
+    --gold: #E8B955;
+    --gold-light: #F5D88A;
+    --gold-dark: #AA822B;
+    --white: #F5F5F5;
+    --silver: #9BA8B8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    color: var(--white);
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 15% 10%, rgba(232,185,85,.12), transparent 40%),
+        radial-gradient(ellipse at 85% 15%, rgba(232,185,85,.08), transparent 40%),
+        linear-gradient(180deg, #040E1C, #07172E 55%, #020812);
+    overflow-x: hidden;
+}
+
+.page {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    padding: 22px 3% 50px;
+}
+
+/* DECORATION */
+
+.page::before {
+    content: "";
+    position: absolute;
+    width: 35px;
+    height: 120%;
+    top: -10%;
+    left: 54%;
+    background: linear-gradient(
+        transparent,
+        rgba(232,185,85,.7),
+        transparent
+    );
+    transform: rotate(27deg);
+    opacity: .13;
+    pointer-events: none;
+}
+
+.page::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .10;
+    background-image: radial-gradient(
+        rgba(232,185,85,.5) .7px,
+        transparent .7px
+    );
+    background-size: 8px 8px;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    position: relative;
+    z-index: 10;
+    max-width: 1150px;
+    margin: 0 auto 45px;
+    padding: 14px 28px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    background: rgba(4,14,28,.90);
+    border: 1px solid rgba(232,185,85,.45);
+    border-radius: 50px;
+    backdrop-filter: blur(14px);
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,.45),
+        0 0 20px rgba(232,185,85,.06);
+}
+
+.logo {
+    font-family: 'Cinzel', serif;
+    font-size: 21px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 1.5px;
+    color: white;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #D5DCE5;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 10px 14px;
+    border-radius: 25px;
+    transition: .3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold-light);
+    background: rgba(232,185,85,.10);
+    box-shadow: inset 0 0 0 1px rgba(232,185,85,.45);
+}
+
+/* HEADER */
+
+header {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-bottom: 35px;
+    animation: appear .8s ease both;
+}
+
+.stadium-icon {
+    font-size: 55px;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 15px rgba(232,185,85,.3));
+}
+
+header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: white;
+}
+
+header h1 span {
+    color: var(--gold);
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    z-index: 2;
+    max-width: 1150px;
+    min-height: 390px;
+    margin: 0 auto 45px;
+
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 35px;
+
+    padding: 22px;
+    border: 1px solid rgba(232,185,85,.35);
+    border-radius: 22px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(10,27,50,.95),
+        rgba(4,14,28,.85)
+    );
+
+    box-shadow: 0 20px 45px rgba(0,0,0,.35);
+    animation: appear 1s ease both;
+}
+
+.player {
+    height: 350px;
+    overflow: hidden;
+    border-radius: 17px;
+    border: 2px solid rgba(232,185,85,.5);
+    box-shadow: 0 0 25px rgba(232,185,85,.12);
+}
+
+.player img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.player:hover img {
+    transform: scale(1.06);
+}
+
+.description {
+    text-align: center;
+    padding: 25px;
+}
+
+.description p {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(25px, 3vw, 43px);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.description strong {
+    display: block;
+    margin-top: 12px;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(30px, 4vw, 55px);
+    color: var(--gold);
+    font-style: italic;
+    text-shadow: 0 0 20px rgba(232,185,85,.2);
+}
+
+/* GALLERY */
+
+.gallery {
+    max-width: 1150px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 20px;
+
+    animation: appear 1.2s ease both;
+}
+
+.stadium-card {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+
+    border-radius: 17px;
+    border: 1px solid rgba(232,185,85,.45);
+
+    background: var(--navy-card);
+
+    box-shadow: 0 15px 30px rgba(0,0,0,.35);
+    transition: .4s ease;
+}
+
+.stadium-card.big {
+    height: 310px;
+}
+
+.stadium-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease, filter .4s ease;
+}
+
+.stadium-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold-light);
+    box-shadow: 0 15px 35px rgba(232,185,85,.15);
+}
+
+.stadium-card:hover img {
+    transform: scale(1.08);
+    filter: brightness(.8);
+}
+
+.caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 18px 12px;
+
+    background: linear-gradient(
+        transparent,
+        rgba(4,14,28,.98)
+    );
+
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+/* MINI STADIUM */
+
+.mini-stadium {
+    position: relative;
+    z-index: 2;
+    width: 90px;
+    height: 90px;
+    margin: 45px auto 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: rgba(7,23,46,.9);
+
+    font-size: 45px;
+    box-shadow: 0 0 25px rgba(232,185,85,.15);
+
+    animation: float 3s ease-in-out infinite;
+}
+
+/* ANIMATIONS */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* TABLETTES */
+
+@media(max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .player {
+        height: 350px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stadium-card.big {
+        grid-column: 1 / -1;
+    }
+}
+
+/* TÉLÉPHONES */
+
+@media(max-width: 700px) {
+    .page {
+        padding: 15px 12px 35px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        border-radius: 22px;
+        padding: 18px 12px;
+        margin-bottom: 30px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+        padding: 8px 9px;
+    }
+
+    header {
+        margin-bottom: 25px;
+    }
+
+    .hero {
+        padding: 13px;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .player {
+        height: 240px;
+    }
+
+    .description {
+        padding: 15px 5px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .stadium-card,
+    .stadium-card.big {
+        height: 250px;
+        grid-column: auto;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <div class="stadium-page">
+<div class="page">
 
-        <!-- MENU DE NAVIGATION -->
-        <nav class="navbar">
-            <div class="logo">ARSELEN <span>C.F.</span></div>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="history.html">Historique</a></li>
-                <li><a href="Stadium.html" class="active">Stadium</a></li>
-                <li><a href="ticket.html" >Passes</a></li>
-                <li><a href="apple.html">Apple</a></li>
-            </ul>
-        </nav>
+    <!-- NAVIGATION -->
+    <nav class="navbar">
 
-        <!-- TITRE -->
-        <header>
-            <div class="stadium-icon">🏟️</div>
-            <h1>OUR <span>STADIUM</span></h1>
-        </header>
-
-
-        <!-- GRANDE IMAGE -->
-        <section class="hero">
-
-            <div class="player">
-                <img src="img1.png" alt="img1">
-            </div>
-
-            <div class="description">
-                <p>Plus qu'un stade...</p>
-                <strong>une passion !</strong>
-            </div>
-
-        </section>
-
-
-        <!-- IMAGES DU STADE -->
-        <section class="gallery">
-
-            <div class="stadium-card big">
-                <img src="img2.png" alt="Vue intérieure du stade">
-                <div class="caption">
-                    📍 VUE INTÉRIEURE DU STADE
-                </div>
-            </div>
-
-            <div class="stadium-card">
-                <img src="img4.png" alt="Vue panoramique">
-                <div class="caption">
-                    📍 VUE PANORAMIQUE
-                </div>
-            </div>
-
-            <div class="stadium-card">
-                <img src="img6.webp" alt="Vue du stade">
-                <div class="caption">
-                    📍 VUE DE L'INTÉRIEUR
-                </div>
-            </div>
-
-        </section>
-
-
-        <!-- PETIT STADE -->
-        <div class="mini-stadium">
-            🏟️
+        <div class="logo">
+            ARSELEN <span>C.F.</span>
         </div>
 
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="history.html">Historique</a></li>
+            <li><a href="Stadium.html" class="active">Stadium</a></li>
+            <li><a href="ticket.html">Passes</a></li>
+            <li><a href="apple.html">Apple</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- HEADER -->
+    <header>
+        <div class="stadium-icon">🏟️</div>
+        <h1>OUR <span>STADIUM</span></h1>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="player">
+            <img src="satadium1.jpg" alt="Présentation du stade">
+        </div>
+
+        <div class="description">
+            <p>Plus qu'un stade...</p>
+            <strong>Une passion !</strong>
+        </div>
+
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery">
+
+        <div class="stadium-card big">
+            <img src="stadium2.jpg" alt="Vue intérieure du stade">
+
+            <div class="caption">
+                📍 VUE INTÉRIEURE DU STADE
+            </div>
+        </div>
+
+        <div class="stadium-card">
+            <img src="stadium3.webp" alt="Vue panoramique">
+
+            <div class="caption">
+                📍 VUE PANORAMIQUE
+            </div>
+        </div>
+
+        <div class="stadium-card">
+            <img src="stadium4.webp" alt="Vue de l'intérieur">
+
+            <div class="caption">
+                📍 VUE DE L'INTÉRIEUR
+            </div>
+        </div>
+
+    </section>
+
+    <!-- MINI STADIUM -->
+    <div class="mini-stadium">
+        🏟️
     </div>
+
+</div>
 
 </body>
 </html>
